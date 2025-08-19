@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Garden Clicker - Jogo de Jardim</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="game-header">
+        <h1>🌱 Garden Clicker 🌿</h1>
+        <div class="stats">
+            <div class="stat-item">
+                <div>🌾 Sementes</div>
+                <div class="stat-value" id="seeds">0</div>
+            </div>
+            <div class="stat-item">
+                <div>🌱 Por Segundo</div>
+                <div class="stat-value" id="sps">0</div>
+            </div>
+            <div class="stat-item">
+                <div>🏆 Prestígio</div>
+                <div class="stat-value" id="prestige">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div class="main-garden">
+            <h2>🌻 Seu Jardim Mágico 🌻</h2>
+            
+            <div class="click-area">
+                <div class="main-plant" id="mainPlant">🌱</div>
+            </div>
+            
+            <p>Clique na planta para colher sementes!</p>
+            
+            <div class="garden-display">
+                <h3>🌿 Seu Jardim</h3>
+                <div class="garden-grid" id="gardenGrid">
+                </div>
+            </div>
+
+            <div class="prestige-section">
+                <h3>✨ Jardim Celestial ✨</h3>
+                <p>Flores Sagradas disponíveis: <span id="celestialFlowers">0</span></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="prestigeProgress"></div>
+                </div>
+                <button class="prestige-btn" id="prestigeBtn">🌟 Renascer (1000 sementes)</button>
+                <button class="reset-btn" id="hardResetBtn">🗑️ Hard Reset</button>
+            </div>
+        </div>
+
+        <div class="shop">
+            <h2>🛒 Loja do Jardim</h2>
+            
+            <div class="shop-section">
+                <h3>🌱 Plantas Básicas</h3>
+                <div id="basicShop"></div>
+            </div>
+
+            <div class="upgrades-section">
+                <h3>⭐ Melhorias</h3>
+                <div id="upgradeShop"></div>
+            </div>
+
+            <div class="achievements-panel">
+                <h3>🏆 Suas Conquistas</h3>
+                <div id="achievementsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="achievements" id="achievements"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+                

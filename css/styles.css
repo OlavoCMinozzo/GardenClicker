@@ -1,0 +1,384 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #90EE90 100%);
+            min-height: 100vh;
+            color: #2d5016;
+        }
+
+        .game-header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-bottom: 3px solid #228B22;
+        }
+
+        .game-header h1 {
+            color: #2d5016;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            background: linear-gradient(45deg, #90EE90, #98FB98);
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 2px solid #228B22;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2d5016;
+        }
+
+        .game-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .main-garden {
+            flex: 2;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            border: 3px solid #228B22;
+        }
+
+        .click-area {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .main-plant {
+            font-size: 8em;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            user-select: none;
+            display: inline-block;
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.2));
+        }
+
+        .main-plant:hover {
+            transform: scale(1.05);
+        }
+
+        .main-plant:active {
+            transform: scale(0.95);
+        }
+
+        .click-effect {
+            position: absolute;
+            font-size: 24px;
+            font-weight: bold;
+            color: #228B22;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-60px);
+            }
+        }
+
+        .shop {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border: 3px solid #228B22;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .shop h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2d5016;
+            font-size: 1.8em;
+        }
+
+        .shop-item {
+            background: linear-gradient(45deg, #F0FFF0, #F5FFFA);
+            border: 2px solid #90EE90;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .shop-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-color: #228B22;
+        }
+
+        .shop-item.affordable {
+            background: linear-gradient(45deg, #98FB98, #90EE90);
+            border-color: #32CD32;
+        }
+
+        .shop-item.affordable:hover {
+            background: linear-gradient(45deg, #32CD32, #228B22);
+            color: white;
+        }
+
+        .item-icon {
+            font-size: 2.5em;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .item-info {
+            display: inline-block;
+            vertical-align: middle;
+            width: calc(100% - 60px);
+        }
+
+        .item-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .item-description {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .item-cost {
+            font-weight: bold;
+            color: #2d5016;
+        }
+
+        .item-owned {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #FFD700;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .item-status {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #9370DB;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .garden-display {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(144, 238, 144, 0.3);
+            border-radius: 15px;
+            border: 2px dashed #228B22;
+        }
+
+        .garden-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .plant-slot {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            border: 1px solid #90EE90;
+        }
+
+        .upgrades-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 15px;
+            border: 2px solid #FFD700;
+        }
+
+        .upgrades-section h3 {
+            text-align: center;
+            color: #B8860B;
+            margin-bottom: 15px;
+        }
+
+        .achievements-panel {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 15px;
+            border: 2px solid #FFD700;
+        }
+
+        .achievements-panel h3 {
+            text-align: center;
+            color: #B8860B;
+            margin-bottom: 15px;
+        }
+
+        .achievement-item {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #333;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-size: 0.9em;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+        }
+
+        .achievement-item.locked {
+            background: #ccc;
+            color: #666;
+        }
+
+        .prestige-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 15px;
+            border: 2px solid #9370DB;
+            text-align: center;
+        }
+
+        .prestige-btn {
+            background: linear-gradient(45deg, #9370DB, #8A2BE2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .prestige-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(147, 112, 219, 0.4);
+        }
+
+        .reset-btn {
+            background: linear-gradient(45deg, #ff4757, #ff3742);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 71, 87, 0.4);
+            background: linear-gradient(45deg, #ff3742, #ff2f3a);
+        }
+
+        .achievements {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            z-index: 1000;
+        }
+
+        .achievement {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            transform: translateX(320px);
+            animation: slideIn 0.5s ease-out forwards, slideOut 0.5s ease-in 3s forwards;
+        }
+
+        @keyframes slideIn {
+            to { transform: translateX(0); }
+        }
+
+        @keyframes slideOut {
+            to { transform: translateX(320px); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #32CD32, #228B22);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .game-container {
+                flex-direction: column;
+            }
+            
+            .main-plant {
+                font-size: 6em;
+            }
+            
+            .achievements {
+                position: relative;
+                width: 100%;
+                top: 0;
+                right: 0;
+            }
+        }
